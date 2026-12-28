@@ -99,6 +99,6 @@ Copied from `raytech-website-assets/approved/`:
 
 ## Contact (facts)
 
-- Phone: (502) 229-7527  
+- Phone: 502-520-7400 (call or text)  
 - Email: adam@raytech.co  
 - Address: 401 4th Street, Shelbyville, KY 40065  
