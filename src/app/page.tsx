@@ -1,10 +1,13 @@
 import Image from "next/image";
-
-const PHONE = "(502) 229-7527";
-const PHONE_HREF = "tel:+15022297527";
-const EMAIL = "adam@raytech.co";
-const EMAIL_HREF = "mailto:adam@raytech.co?subject=Let%27s%20talk%20%E2%80%94%20RayTech";
-const ADDRESS = "401 4th Street, Shelbyville, KY 40065";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import {
+  ADDRESS,
+  EMAIL,
+  EMAIL_HREF,
+  PHONE,
+  PHONE_HREF,
+} from "@/lib/site";
 
 export default function HomePage() {
   return (
@@ -13,32 +16,11 @@ export default function HomePage() {
         Skip to content
       </a>
 
-      <header className="site-header">
-        <div className="header-inner">
-          <a className="brand" href="#top" id="top">
-            <Image
-              src="/images/logo.png"
-              alt="RayTech Services"
-              width={160}
-              height={40}
-              priority
-            />
-            <span>Shelbyville, KY</span>
-          </a>
-          <nav className="nav" aria-label="Primary">
-            <a href="#story">Story</a>
-            <a href="#offers">What we do</a>
-            <a href="#how">How we work</a>
-            <a className="btn btn-primary" href="#talk">
-              Let’s talk
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main id="main">
         {/* 1. Humans first */}
-        <section className="hero" aria-label="Welcome">
+        <section className="hero" id="top" aria-label="Welcome">
           <div className="hero-media">
             <Image
               src="/images/team.jpg"
@@ -69,7 +51,8 @@ export default function HomePage() {
               </a>
             </div>
             <p className="hero-sub">
-              Shelbyville · Louisville–Lexington corridor · {PHONE}
+              Shelbyville · Louisville–Lexington corridor · Call or text{" "}
+              <span className="nowrap">{PHONE}</span>
             </p>
           </div>
         </section>
@@ -213,7 +196,7 @@ export default function HomePage() {
                 href={PHONE_HREF}
                 style={{ color: "#fff", borderColor: "rgba(255,255,255,0.35)" }}
               >
-                {PHONE}
+                Call or text {PHONE}
               </a>
             </div>
             <p className="contact-line">
@@ -225,30 +208,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="footer-inner">
-          <div className="footer-brand">
-            <Image
-              src="/images/logo.png"
-              alt="RayTech Services"
-              width={140}
-              height={36}
-            />
-            <p>RayTech Services, LLC</p>
-            <p>{ADDRESS}</p>
-            <p>
-              <a href={PHONE_HREF}>{PHONE}</a>
-              {" · "}
-              <a href={EMAIL_HREF}>{EMAIL}</a>
-            </p>
-          </div>
-          <div className="footer-links">
-            <a href="#story">Story</a>
-            <a href="#offers">What we do</a>
-            <a href="#talk">Let’s talk</a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

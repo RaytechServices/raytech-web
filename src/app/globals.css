@@ -61,7 +61,7 @@ a:hover {
   z-index: 100;
 }
 
-.skip:focus {
+.skip:focus-visible {
   left: 0.5rem;
   top: 0.5rem;
 }
@@ -300,6 +300,11 @@ a:hover {
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.7);
   margin: 1rem 0 0;
+  max-width: none;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 /* —— Story —— */
@@ -513,4 +518,37 @@ a:hover {
 
 .footer-links a:hover {
   color: var(--clay);
+}
+
+/* —— Legal pages —— */
+.legal h1 {
+  font-family: var(--font-display);
+  font-weight: 550;
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.legal-copy {
+  max-width: 42rem;
+}
+
+.legal-meta {
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+}
+
+.legal-copy h2 {
+  font-family: var(--font-display);
+  font-weight: 550;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  margin: 1.75rem 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.legal-copy p {
+  color: var(--ink-soft);
+  margin: 0 0 1rem;
 }
