@@ -227,6 +227,16 @@ a:hover {
   align-items: center;
 }
 
+.offer-more {
+  margin: 16px 0 0;
+}
+
+.offer-more a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
 .paper-deep {
   background: var(--paper-deep);
 }

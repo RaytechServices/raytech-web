@@ -138,6 +138,9 @@ export default function HomePage() {
               <p className="eyebrow">{FEATURED_OFFER.eyebrow}</p>
               <h3>{FEATURED_OFFER.title}</h3>
               <p>{FEATURED_OFFER.body}</p>
+              <p className="offer-more">
+                <Link href={FEATURED_OFFER.href}>{FEATURED_OFFER.linkLabel}</Link>
+              </p>
               <div className="hero-actions" style={{ marginTop: 24 }}>
                 <Link className="btn btn-primary" href={CTA_HREF}>
                   {CTA_LABEL}

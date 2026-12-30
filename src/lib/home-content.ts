@@ -27,7 +27,9 @@ export const FEATURED_OFFER = {
   number: "01",
   eyebrow: "The monthly plan from Raytech Services",
   title: "Start with someone who knows your setup.",
-  body: "On the monthly plan, we look after your technology. We run health checks, test your backups, and give you priority when something breaks. When something is left open, we give it an owner and follow up.",
+  body: "On the monthly plan, we look after your technology. We run health checks, test your backups, keep an eye on your network, and give you priority when something breaks. When something is left open, we give it an owner and follow up. You know who is looking after your technology, and you get your week back.",
+  href: "/services/monthly-plan",
+  linkLabel: "See what the monthly plan covers",
 } as const;
 
 export const ADDITIONAL_OFFERS = [
