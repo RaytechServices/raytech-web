@@ -257,7 +257,9 @@ export default function HomePage() {
             <ContactBlock tone="deep" />
             <p style={{ marginTop: 24 }}>
               {CLOSING_FIELD_NOTES}{" "}
-              <a href={FIELD_NOTES_URL}>Read Raytech Field Notes</a>.
+              <a href={FIELD_NOTES_URL}>Read Raytech Field Notes</a>. Or take a
+              short check:{" "}
+              <Link href="/quiz">Where does work get stuck?</Link>
             </p>
           </div>
         </section>

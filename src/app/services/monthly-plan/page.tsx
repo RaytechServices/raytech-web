@@ -68,7 +68,8 @@ export default function MonthlyPlanPage() {
             </div>
             <p style={{ marginTop: 24 }}>
               {MONTHLY_PLAN.fieldNotes}{" "}
-              <a href={FIELD_NOTES_URL}>Read Raytech Field Notes</a>.
+              <a href={FIELD_NOTES_URL}>Read Raytech Field Notes</a>. Or take a
+              short check: <Link href="/quiz">Where does work get stuck?</Link>
             </p>
           </div>
         </section>
