@@ -102,3 +102,38 @@ export const PROJECTS = {
   result:
     "The work is finished and explained. Everything is labeled, your team can use it, and you have a local team to call if you need more help later.",
 } as const;
+
+export const BACKUP_AND_CAMERAS = {
+  title: "Protecting your files, building and uptime",
+  problem:
+    "You aren't sure your files could come back if a computer died or ransomware hit. You don't know if the cameras were recording when something happened. Or the internet goes down and the day stops. That uncertainty sits in the back of your mind.",
+  items: [
+    {
+      title: "File backups",
+      body: "automatic backups of your computers and server, with a copy kept off site if you want one, and a test to make sure files can be restored.",
+    },
+    {
+      title: "Backup checks",
+      body: "on the monthly plan, we test that backups can be restored, so a problem gets noticed early.",
+    },
+    {
+      title: "Cameras",
+      body: "we install cameras and the recorder, set up viewing from your phone, show your staff how to use it, and check that the cameras are recording.",
+    },
+    {
+      title: "Backup internet",
+      body: "a second internet connection that switches on by itself when the main one drops.",
+    },
+    {
+      title: "Battery backup",
+      body: "battery backup and surge protection so a short power blink doesn't take down your network or lose work.",
+    },
+  ],
+  steps: [
+    "Tell us what you need to protect.",
+    "We check what you have and tell you what needs attention.",
+    "We set it up and keep checking.",
+  ],
+  result:
+    "Your important files are backed up, someone has tested that they can be restored, you can check your cameras when you need to, and a short outage doesn't stop your day.",
+} as const;
