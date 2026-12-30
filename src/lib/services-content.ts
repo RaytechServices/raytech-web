@@ -156,3 +156,22 @@ export const PRIVATE_AI = {
   result:
     "Your team uses AI on work that involves your own documents. You know where that information goes, your people decide how it's used, and everyday jobs take less effort.",
 } as const;
+
+export const SECURITY_AND_INSURANCE = {
+  title: "Knowing where you stand on security",
+  problem:
+    "A nearby business got hit by an email scam, or your cyber insurance asks what training and protections you have. You want a straight answer about where you're exposed, without scare tactics.",
+  items: [
+    {
+      title: "Safer email and passwords",
+      body: "email domain protection, password manager setup, and help spotting scam messages.",
+    },
+  ],
+  steps: [
+    "Tell us what prompted the question: an incident, an insurance renewal, or a board asking.",
+    "We review your setup and explain what we find.",
+    "You decide what to fix. We can do the fixes as a project, or keep things looked after on the monthly plan.",
+  ],
+  result:
+    "You know where you stand, and your staff know what to do when a suspicious message or call arrives.",
+} as const;
