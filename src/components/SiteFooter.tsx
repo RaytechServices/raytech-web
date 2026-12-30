@@ -14,6 +14,8 @@ export function SiteFooter() {
           <ContactBlock />
         </div>
         <nav className="footer-links" aria-label="Footer">
+          <Link href="/services">Services</Link>
+          <Link href="/about">About</Link>
           <a href={FIELD_NOTES_URL}>Field Notes</a>
           <Link href="/contact">Contact</Link>
           <Link href="/privacy-policy">Privacy Policy</Link>

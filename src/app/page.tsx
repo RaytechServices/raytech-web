@@ -21,7 +21,10 @@ import {
   PLAN_PROMISES,
   PLAN_TITLE,
   PROJECTS_OFFER,
+  SERVICES_HUB_LINK,
   STAKES_BODY,
+  STAKES_LINKS,
+  STAKES_LINKS_INTRO,
   STAKES_TITLE,
   START_STEPS,
   WHO_LINE,
@@ -117,6 +120,14 @@ export default function HomePage() {
           <div className="wrap">
             <h2>{STAKES_TITLE}</h2>
             <p className="lede">{STAKES_BODY}</p>
+            <p className="measure">{STAKES_LINKS_INTRO}</p>
+            <ul className="stakes-links">
+              {STAKES_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
             <p className="measure">{WHO_LINE}</p>
           </div>
         </section>
@@ -128,6 +139,9 @@ export default function HomePage() {
               <p className="eyebrow">{FEATURED_OFFER.eyebrow}</p>
               <h3>{FEATURED_OFFER.title}</h3>
               <p>{FEATURED_OFFER.body}</p>
+              <p className="offer-more">
+                <Link href={FEATURED_OFFER.href}>{FEATURED_OFFER.linkLabel}</Link>
+              </p>
               <div className="hero-actions" style={{ marginTop: 24 }}>
                 <Link className="btn btn-primary" href={CTA_HREF}>
                   {CTA_LABEL}
@@ -144,6 +158,9 @@ export default function HomePage() {
                 <p className="offer-number">{offer.number}</p>
                 <h3>{offer.title}</h3>
                 <p>{offer.body}</p>
+                <p className="offer-more">
+                  <Link href={offer.href}>{offer.linkLabel}</Link>
+                </p>
               </article>
             ))}
           </div>
@@ -154,6 +171,9 @@ export default function HomePage() {
             <p className="offer-number">{BACKUP_OFFER.number}</p>
             <h2>{BACKUP_OFFER.title}</h2>
             <p>{BACKUP_OFFER.body}</p>
+            <p className="offer-more">
+              <Link href={BACKUP_OFFER.href}>{BACKUP_OFFER.linkLabel}</Link>
+            </p>
           </div>
         </section>
 
@@ -162,6 +182,12 @@ export default function HomePage() {
             <p className="offer-number">{PROJECTS_OFFER.number}</p>
             <h2>{PROJECTS_OFFER.title}</h2>
             <p className="lede">{PROJECTS_OFFER.body}</p>
+            <p className="offer-more">
+              <Link href={PROJECTS_OFFER.href}>{PROJECTS_OFFER.linkLabel}</Link>
+            </p>
+            <p className="offer-more">
+              <Link href={SERVICES_HUB_LINK.href}>{SERVICES_HUB_LINK.label}</Link>
+            </p>
             <p>{CHURCH_LINE}</p>
           </div>
         </section>
@@ -231,7 +257,9 @@ export default function HomePage() {
             <ContactBlock tone="deep" />
             <p style={{ marginTop: 24 }}>
               {CLOSING_FIELD_NOTES}{" "}
-              <a href={FIELD_NOTES_URL}>Read Raytech Field Notes</a>.
+              <a href={FIELD_NOTES_URL}>Read Raytech Field Notes</a>. Or take a
+              short check:{" "}
+              <Link href="/quiz">Where does work get stuck?</Link>
             </p>
           </div>
         </section>
