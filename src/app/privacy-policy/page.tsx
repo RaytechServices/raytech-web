@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PhoneText } from "@/components/PhoneText";
+import { SmsProgramNumber } from "@/components/SmsProgramNumber";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { pageMetadata } from "@/lib/metadata";
@@ -88,7 +88,7 @@ export default function PrivacyPolicyPage() {
 
             <h2>Contact</h2>
             <p>
-              {LEGAL_NAME}, {LEGAL_ADDRESS}. Phone <PhoneText />. Email{" "}
+              {LEGAL_NAME}, {LEGAL_ADDRESS}. Phone <SmsProgramNumber />. Email{" "}
               <a href={SUPPORT_EMAIL_HREF}>{SUPPORT_EMAIL}</a>.
             </p>
           </div>

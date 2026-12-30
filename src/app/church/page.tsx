@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "The 12-Week Tech Journal — $7 Pilot | Raytech Services",
+  title: "The 12-Week Tech Journal — Pilot | Raytech Services",
   description:
-    "One written place for church tech — what you have, where it is, who takes care of it, who to call. $7 digital pilot.",
+    "One written place for church tech — what you have, where it is, who takes care of it, who to call. Digital pilot.",
   alternates: { canonical: "https://www.raytech.co/church" },
 };
 
@@ -163,7 +163,7 @@ export default function ChurchJournalPage() {
             margin: "1.75rem 0 0.5rem",
           }}
         >
-          Get the $7 digital journal
+          Get the digital journal
         </a>
 
         <ConsultSlab />
@@ -266,7 +266,7 @@ export default function ChurchJournalPage() {
         </p>
 
         <h2 style={{ fontFamily: "Fraunces, Georgia, serif", fontSize: "1.35rem", marginBottom: "0.85rem", fontWeight: 700 }}>
-          The digital pilot is $7.
+          The digital pilot is available now.
         </h2>
         <p style={{ marginBottom: "0.55rem" }}>I&apos;m not going to spend much more time selling it.</p>
         <p style={{ marginBottom: "0.55rem" }}>If it&apos;s useful, you&apos;ll know in the first two weeks of writing.</p>
@@ -284,10 +284,10 @@ export default function ChurchJournalPage() {
               borderLeft: "3px solid #b56a4a",
             }}
           >
-            <p style={{ fontWeight: 700, marginBottom: "0.45rem" }}>Step 1 — Pay $7</p>
+            <p style={{ fontWeight: 700, marginBottom: "0.45rem" }}>Step 1 — Pay</p>
             <p style={{ fontSize: "0.92rem", color: "rgba(28,25,21,0.72)", marginBottom: 0 }}>
               Use one of the links below. In the payment note, put your <strong>church name + email</strong>. X Money:
-              open the X app → Send → <strong>@theraymerbrown</strong> → $7.
+              open the X app → Send → <strong>@theraymerbrown</strong>.
             </p>
           </div>
 
@@ -302,15 +302,15 @@ export default function ChurchJournalPage() {
               flexWrap: "wrap",
             }}
           >
-            <a href="https://www.paypal.com/paypalme/adamraymer826/7" target="_blank" rel="noopener noreferrer" aria-label="Pay $7 with PayPal" title="PayPal" style={payLinkStyle}>
+            <a href="https://www.paypal.com/paypalme/adamraymer826" target="_blank" rel="noopener noreferrer" aria-label="Pay with PayPal" title="PayPal" style={payLinkStyle}>
               <span style={{ width: 44, height: 44, borderRadius: 10, background: "#003087", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: "1.15rem", fontFamily: "system-ui, sans-serif" }}>P</span>
               <span style={{ fontSize: "0.78rem", fontWeight: 700 }}>PayPal</span>
             </a>
-            <a href="https://venmo.com/u/adam-raymer-brown?txn=pay&amount=7&note=12-Week%20Tech%20Journal" target="_blank" rel="noopener noreferrer" aria-label="Pay $7 with Venmo" title="Venmo" style={payLinkStyle}>
+            <a href="https://venmo.com/u/adam-raymer-brown?txn=pay&note=12-Week%20Tech%20Journal" target="_blank" rel="noopener noreferrer" aria-label="Pay with Venmo" title="Venmo" style={payLinkStyle}>
               <span style={{ width: 44, height: 44, borderRadius: 10, background: "#008CFF", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: "1.15rem", fontFamily: "system-ui, sans-serif" }}>V</span>
               <span style={{ fontSize: "0.78rem", fontWeight: 700 }}>Venmo</span>
             </a>
-            <a href="https://x.com/theraymerbrown" target="_blank" rel="noopener noreferrer" aria-label="Pay $7 with X Money to @theraymerbrown" title="X Money" style={payLinkStyle}>
+            <a href="https://x.com/theraymerbrown" target="_blank" rel="noopener noreferrer" aria-label="Pay with X Money to @theraymerbrown" title="X Money" style={payLinkStyle}>
               <span style={{ width: 44, height: 44, borderRadius: 10, background: "#000", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: "1.2rem", fontFamily: "system-ui, sans-serif" }}>𝕏</span>
               <span style={{ fontSize: "0.78rem", fontWeight: 700 }}>X Money</span>
             </a>
@@ -337,7 +337,7 @@ export default function ChurchJournalPage() {
         </div>
 
         <p style={{ marginTop: "0.5rem", fontSize: "0.92rem", color: "rgba(28,25,21,0.62)", marginBottom: "2rem" }}>
-          Gift for a church office? Pay $7 and put their email in the note, or just tell Adam and he&apos;ll send it.
+          Gift for a church office? Pay and put their email in the note, or just tell Adam and he&apos;ll send it.
         </p>
 
         <ConsultSlab />

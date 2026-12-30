@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PhoneText } from "@/components/PhoneText";
+import { SmsProgramNumber } from "@/components/SmsProgramNumber";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { pageMetadata } from "@/lib/metadata";
 import {
   LEGAL_NAME,
   SMS_PROGRAM_NAME,
+  SMS_PROGRAM_NUMBER,
   SUPPORT_EMAIL,
   SUPPORT_EMAIL_HREF,
 } from "@/lib/site";
@@ -46,8 +47,8 @@ export default function SmsTermsPage() {
 
             <h2>How to join</h2>
             <p>
-              You opt in by texting us first at <PhoneText />, or by agreeing
-              verbally to receive customer care texts from us.
+              You opt in by texting us first at <SmsProgramNumber href="sms" />,
+              or by agreeing verbally to receive customer care texts from us.
             </p>
 
             <h2>Message frequency</h2>
@@ -61,14 +62,15 @@ export default function SmsTermsPage() {
 
             <h2>Opt out</h2>
             <p>
-              Reply STOP to opt out at any time. You will receive one
-              confirmation message and no further texts. Reply START to
-              resubscribe.
+              Reply STOP to {SMS_PROGRAM_NUMBER} to opt out at any time. You
+              will receive one confirmation message and no further texts. Reply
+              START to {SMS_PROGRAM_NUMBER} to resubscribe.
             </p>
 
             <h2>Help</h2>
             <p>
-              Reply HELP for help, call <PhoneText />, or email{" "}
+              Reply HELP to {SMS_PROGRAM_NUMBER} for help, call{" "}
+              <SmsProgramNumber />, or email{" "}
               <a href={SUPPORT_EMAIL_HREF}>{SUPPORT_EMAIL}</a>.
             </p>
 
