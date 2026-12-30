@@ -125,14 +125,16 @@ a:hover {
 }
 
 .section h2,
-.page-title {
+.page-title,
+.offer-plain h2 {
   font-family: var(--font-display);
   font-weight: 500;
   line-height: 1.15;
   margin: 0 0 16px;
 }
 
-.section h2 {
+.section h2,
+.offer-plain h2 {
   font-size: 28px;
 }
 
@@ -142,7 +144,8 @@ a:hover {
 }
 
 @media (min-width: 960px) {
-  .section h2 {
+  .section h2,
+  .offer-plain h2 {
     font-size: 40px;
   }
 
@@ -558,6 +561,31 @@ a:hover {
   margin: 0;
   color: var(--ink-soft);
   max-width: 68ch;
+}
+
+.offer-plain p + p,
+.service-copy p + p {
+  margin-top: 12px;
+}
+
+.service-copy p,
+.service-copy li {
+  color: var(--ink-soft);
+  max-width: 68ch;
+}
+
+.service-copy ul,
+.service-copy ol {
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+}
+
+.service-copy li + li {
+  margin-top: 8px;
+}
+
+.service-copy h2 {
+  margin-top: 0;
 }
 
 .split-block {
