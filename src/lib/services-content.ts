@@ -61,3 +61,44 @@ export const MONTHLY_PLAN = {
     "You know who is looking after your technology. When you call, you talk to local people who already know your setup. You spend your week running the business.",
   fieldNotes: "Not ready to talk?",
 } as const;
+
+export const PROJECTS = {
+  title: "Something built or fixed for good",
+  problem:
+    "Something needs doing: the Wi-Fi is patchy, the closet is a tangle of cables, you're adding desks or moving, or the phones don't ring the right person. You want the job done right, and you want to know where it starts and where it ends.",
+  does: "We agree on the work before we start, do the job, and write down the next steps.",
+  items: [
+    {
+      title: "Networks and Wi-Fi",
+      body: "business internet equipment and Wi-Fi that reaches every room, with a guest network and notes on how it was set up.",
+    },
+    {
+      title: "Low-voltage cabling",
+      body: "wired network connections where you need them, tested and labeled.",
+    },
+    {
+      title: "Network closet cleanup",
+      body: "a neat, labeled closet that's easier to service, with a photo and a simple network map.",
+    },
+    {
+      title: "Cameras",
+      body: "see Backup and cameras.",
+      href: "/services/backup-and-cameras",
+    },
+    {
+      title: "Email and shared files",
+      body: "moving to Microsoft 365 or Google Workspace, with accounts set up in your organization's name.",
+    },
+    {
+      title: "One-time AI setup",
+      body: "connecting tools you already use, or organizing files so AI can help with one job.",
+    },
+  ],
+  steps: [
+    "Tell us what you're trying to fix or build.",
+    "We agree on the scope and write down what finished looks like.",
+    "We do the work and hand it over, with written next steps. If you want, the monthly plan can keep it looked after.",
+  ],
+  result:
+    "The work is finished and explained. Everything is labeled, your team can use it, and you have a local team to call if you need more help later.",
+} as const;
