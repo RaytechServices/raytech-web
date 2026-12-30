@@ -79,8 +79,8 @@ export const START_STEPS = [
     body: "We review your technology and see where ongoing care or AI would help.",
   },
   {
-    title: "We look after it every month.",
-    body: "You start the monthly plan. If you need something new, like cameras or AI setup, we plan that project with you.",
+    title: "We do the work and keep it looked after.",
+    body: "Most clients start the monthly plan. If you came to us for one job, like cameras, cabling or AI setup, we agree on the work, finish it, and write down the next steps. After that, the monthly plan can keep it looked after.",
   },
 ] as const;
 export const PLAN_PROMISES =
