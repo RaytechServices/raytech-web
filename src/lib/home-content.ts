@@ -36,12 +36,12 @@ export const ADDITIONAL_OFFERS = [
   {
     number: "02",
     title: "Private AI",
-    body: "Use AI with your business information without putting it into a public AI tool. We'll set it up and show your team how to use it.",
+    body: "Use AI with your business information without putting it into a public AI tool. We'll set it up and show your team how to use it. Your team can ask questions of your own documents, and you know where that information goes.",
   },
   {
     number: "03",
     title: "AI help for everyday work",
-    body: "Show us what your team does over and over. We'll help you find a few jobs where AI can help and show your people how to use it. Your team still checks the work and makes the decisions.",
+    body: "Show us what your team does over and over. We'll help you find a few jobs where AI can help and show your people how to use it. Your team still checks the work and makes the decisions. The goal is work that gets done better and brings in more for the hours your people put in, not just minutes saved.",
   },
 ] as const;
 
