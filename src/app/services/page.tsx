@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BuyerQuestions } from "@/components/BuyerQuestions";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { pageMetadata } from "@/lib/metadata";
@@ -7,6 +8,7 @@ import {
   SERVICES_HUB_CLOSE,
   SERVICES_HUB_GROUPS,
   SERVICES_HUB_INTRO,
+  SERVICES_HUB_QUESTIONS,
   SERVICES_HUB_TITLE,
 } from "@/lib/services-content";
 import { CTA_HREF, CTA_LABEL } from "@/lib/site";
@@ -52,6 +54,8 @@ export default function ServicesHubPage() {
             ))}
           </div>
         </section>
+
+        <BuyerQuestions items={SERVICES_HUB_QUESTIONS} />
 
         <section className="section cta-band deep-band">
           <div className="wrap">

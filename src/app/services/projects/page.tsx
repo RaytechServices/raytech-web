@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BuyerQuestions } from "@/components/BuyerQuestions";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { pageMetadata } from "@/lib/metadata";
@@ -79,6 +80,8 @@ export default function ProjectsPage() {
             </div>
           </div>
         </section>
+
+        <BuyerQuestions items={PROJECTS.questions} />
       </main>
       <SiteFooter />
     </>

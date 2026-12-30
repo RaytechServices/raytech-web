@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BuyerQuestions } from "@/components/BuyerQuestions";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { pageMetadata } from "@/lib/metadata";
@@ -73,6 +74,8 @@ export default function SecurityAndInsurancePage() {
             </div>
           </div>
         </section>
+
+        <BuyerQuestions items={SECURITY_AND_INSURANCE.questions} />
       </main>
       <SiteFooter />
     </>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BuyerQuestions } from "@/components/BuyerQuestions";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { pageMetadata } from "@/lib/metadata";
@@ -71,6 +72,8 @@ export default function MonthlyPlanPage() {
             </p>
           </div>
         </section>
+
+        <BuyerQuestions items={MONTHLY_PLAN.questions} />
       </main>
       <SiteFooter />
     </>

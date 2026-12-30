@@ -5,6 +5,24 @@ export const SERVICES_HUB_INTRO =
   "Most people who call us start with a problem, not a product name. Find the one that sounds like yours, and we'll show you how we help. If you're not sure, tell us what's slowing your team down and we'll sort it out with you.";
 export const SERVICES_HUB_CLOSE = "Not sure which one fits?";
 
+export const SERVICES_HUB_QUESTIONS = [
+  {
+    question: "How do I know which help fits?",
+    answer:
+      "Most people who call us start with a problem, not a product name. Find the one that sounds like yours, and we'll show you how we help.",
+  },
+  {
+    question: "Do you work outside Shelbyville?",
+    answer:
+      "We help businesses, churches and nonprofits around Shelby County and between Louisville and Lexington, on site and remotely.",
+  },
+  {
+    question: "What if I'm not sure?",
+    answer:
+      "Tell us what's slowing your team down and we'll sort it out with you.",
+  },
+] as const;
+
 export const SERVICES_HUB_GROUPS = [
   {
     title: "Things keep breaking, and it all lands on me",
@@ -60,6 +78,22 @@ export const MONTHLY_PLAN = {
   result:
     "You know who is looking after your technology. When you call, you talk to local people who already know your setup. You spend your week running the business.",
   fieldNotes: "Not ready to talk?",
+  questions: [
+    {
+      question: "What does the monthly plan include?",
+      answer:
+        "We look after your technology with health checks, tested backups and follow-up. We'll go over what fits your setup when we talk.",
+    },
+    {
+      question: "Do you work outside Shelbyville?",
+      answer:
+        "We help businesses, churches and nonprofits around Shelby County and between Louisville and Lexington, on site and remotely.",
+    },
+    {
+      question: "Do I need to know technical terms?",
+      answer: "No. Just tell us what's slowing your team down.",
+    },
+  ],
 } as const;
 
 export const PROJECTS = {
@@ -101,6 +135,23 @@ export const PROJECTS = {
   ],
   result:
     "The work is finished and explained. Everything is labeled, your team can use it, and you have a local team to call if you need more help later.",
+  questions: [
+    {
+      question: "What kinds of projects do you do?",
+      answer:
+        "Networks, Wi-Fi, low-voltage cabling, network closet cleanup, email and shared files, and one-time AI setup. Cameras are covered with backup and cameras.",
+    },
+    {
+      question: "Do projects come with ongoing care?",
+      answer:
+        "If you want, the monthly plan can keep the finished work looked after.",
+    },
+    {
+      question: "Do you work outside Shelbyville?",
+      answer:
+        "We help businesses, churches and nonprofits around Shelby County and between Louisville and Lexington, on site and remotely.",
+    },
+  ],
 } as const;
 
 export const BACKUP_AND_CAMERAS = {
@@ -136,6 +187,23 @@ export const BACKUP_AND_CAMERAS = {
   ],
   result:
     "Your important files are backed up, someone has tested that they can be restored, you can check your cameras when you need to, and a short outage doesn't stop your day.",
+  questions: [
+    {
+      question: "Do you test that backups can be restored?",
+      answer:
+        "Yes. File backups include a test to make sure files can be restored. On the monthly plan, we test that backups can be restored, so a problem gets noticed early.",
+    },
+    {
+      question: "Can you install cameras?",
+      answer:
+        "We install cameras and the recorder, set up viewing from your phone, show your staff how to use it, and check that the cameras are recording.",
+    },
+    {
+      question: "What if the internet or power drops?",
+      answer:
+        "Backup internet is a second internet connection that switches on by itself when the main one drops. Battery backup and surge protection help so a short power blink doesn't take down your network or lose work.",
+    },
+  ],
 } as const;
 
 export const PRIVATE_AI = {
@@ -155,6 +223,23 @@ export const PRIVATE_AI = {
   ],
   result:
     "Your team uses AI on work that involves your own documents. You know where that information goes, your people decide how it's used, and everyday jobs take less effort.",
+  questions: [
+    {
+      question: "What is Private AI?",
+      answer:
+        "We set up AI that works with your business information without putting it into a public AI tool, and we show your team how to use it.",
+    },
+    {
+      question: "Do you help with everyday AI work?",
+      answer:
+        "Show us what your team does over and over. We'll help you find a few jobs where AI can help and show your people how to use it. Your team still checks the work and makes the decisions.",
+    },
+    {
+      question: "Do you promise that no information ever leaves the building?",
+      answer:
+        "We describe Private AI by how it is set up. We don't promise that no information ever leaves your building, and we don't give legal or compliance advice.",
+    },
+  ],
 } as const;
 
 export const SECURITY_AND_INSURANCE = {
@@ -174,4 +259,21 @@ export const SECURITY_AND_INSURANCE = {
   ],
   result:
     "You know where you stand, and your staff know what to do when a suspicious message or call arrives.",
+  questions: [
+    {
+      question: "What security help do you list?",
+      answer:
+        "Safer email and passwords: email domain protection, password manager setup, and help spotting scam messages.",
+    },
+    {
+      question: "Do you work outside Shelbyville?",
+      answer:
+        "We help businesses, churches and nonprofits around Shelby County and between Louisville and Lexington, on site and remotely.",
+    },
+    {
+      question: "What if I'm not sure where we stand?",
+      answer:
+        "Tell us what prompted the question: an incident, an insurance renewal, or a board asking. We review your setup and explain what we find.",
+    },
+  ],
 } as const;

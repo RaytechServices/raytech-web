@@ -588,6 +588,26 @@ a:hover {
   margin-top: 0;
 }
 
+.buyer-questions {
+  margin: 0;
+}
+
+.buyer-questions div {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.buyer-questions dt {
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.buyer-questions dd {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: 68ch;
+}
+
 .split-block {
   display: grid;
   gap: 24px;
