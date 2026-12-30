@@ -1,24 +1,14 @@
 # Where the prompting lives
 
-**For Manus Desktop:** open this folder, start with **`MANUS-HANDOFF.md`**.
+**Start here:** [`GROK-BUILD-BRIEF-PHASE1.md`](./GROK-BUILD-BRIEF-PHASE1.md).
 
-This is the human/AI brief pack for the RayTech public sales site — not the internal Close app.
+This folder holds the approved Phase 1 brief for the Raytech public sales site.
 
 ## Files in this folder
 
 | File | What it is |
 |------|------------|
-| **`MANUS-HANDOFF.md`** | Paste-ready / attach-ready brief for Manus (or any design AI) |
-| **`SITE-FLOW.md`** | Locked page order, CTA, assets, GitHub→Vercel |
-| **`INDEX.md`** | Map of all related paths on this PC |
-
-## Related (outside this repo)
-
-| Path | Role |
-|------|------|
-| `Grok Projects\raytech-website-assets\approved\` | Approved photos + logo |
-| `Grok Projects\raytech-website-assets\approved\SITE-FLOW.md` | Same flow (mirror) |
-| `Grok Projects\raytech-website-assets\review.html` | Visual asset gallery |
-| `.grok\sessions\...\plan.md` | Full Grok plan history (session-local; easy to lose) |
-
-**Canonical for Manus:** this `docs\PROMPTS\` folder inside **`raytech-web`**.
+| **`GROK-BUILD-BRIEF-PHASE1.md`** | Approved Phase 1 brief |
+| **`MANUS-HANDOFF.md`** | Short pointer to the Phase 1 brief |
+| **`SITE-FLOW.md`** | Short pointer to the Phase 1 brief |
+| **`INDEX.md`** | Map of files in this repo |

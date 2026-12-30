@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Thank you — The 12-Week Tech Journal | Raytech Services",
   description: "Download your 12-Week Tech Journal Pilot Edition PDF.",
+  alternates: { canonical: "https://www.raytech.co/church/thanks" },
 };
 
 export default function ChurchThanksPage() {

@@ -1,40 +1,24 @@
-import Image from "next/image";
 import Link from "next/link";
-import {
-  ADDRESS,
-  EMAIL,
-  EMAIL_HREF,
-  PHONE,
-  PHONE_HREF,
-} from "@/lib/site";
+import { ContactBlock } from "@/components/ContactBlock";
+import { FIELD_NOTES_URL, LEGAL_NAME, SITE_NAME } from "@/lib/site";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Image
-            src="/images/logo.png"
-            alt="RayTech Services"
-            width={140}
-            height={36}
-          />
-          <p>RayTech Services, LLC</p>
-          <p>{ADDRESS}</p>
-          <p>
-            Call or text{" "}
-            <a href={PHONE_HREF}>{PHONE}</a>
-            {" · "}
-            <a href={EMAIL_HREF}>{EMAIL}</a>
-          </p>
+          <Link className="wordmark" href="/">
+            {SITE_NAME}
+          </Link>
+          <p>{LEGAL_NAME}</p>
+          <ContactBlock />
         </div>
-        <div className="footer-links">
-          <Link href="/#story">Story</Link>
-          <Link href="/#offers">What we do</Link>
-          <Link href="/#talk">Let’s talk</Link>
+        <nav className="footer-links" aria-label="Footer">
+          <a href={FIELD_NOTES_URL}>Field Notes</a>
+          <Link href="/contact">Contact</Link>
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/sms-terms">SMS Terms</Link>
-        </div>
+        </nav>
       </div>
     </footer>
   );
