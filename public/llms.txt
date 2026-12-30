@@ -9,6 +9,13 @@ Raytech Services is a local team that looks after your technology every month an
 ## Pages
 
 - Home: https://www.raytech.co/
+- Services: https://www.raytech.co/services
+- Monthly plan: https://www.raytech.co/services/monthly-plan
+- Projects: https://www.raytech.co/services/projects
+- Backup and cameras: https://www.raytech.co/services/backup-and-cameras
+- Private AI: https://www.raytech.co/private-ai
+- Security and insurance: https://www.raytech.co/services/security-and-insurance
+- About: https://www.raytech.co/about
 - Contact: https://www.raytech.co/contact
 - Quiz: https://www.raytech.co/quiz
 - Church journal: https://www.raytech.co/church

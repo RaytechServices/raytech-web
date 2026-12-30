@@ -5,9 +5,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import { CTA_HREF, CTA_LABEL, FIELD_NOTES_URL, SITE_NAME } from "@/lib/site";
 
 const NAV_LINKS = [
-  { href: "/#offers", label: "Services" },
+  { href: "/services", label: "Services" },
   { href: FIELD_NOTES_URL, label: "Field Notes", external: true },
-  { href: "/#about", label: "About" },
+  { href: "/about", label: "About" },
 ] as const;
 
 export function SiteHeader() {

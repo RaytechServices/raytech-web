@@ -21,6 +21,7 @@ import {
   PLAN_PROMISES,
   PLAN_TITLE,
   PROJECTS_OFFER,
+  SERVICES_HUB_LINK,
   STAKES_BODY,
   STAKES_LINKS,
   STAKES_LINKS_INTRO,
@@ -157,6 +158,9 @@ export default function HomePage() {
                 <p className="offer-number">{offer.number}</p>
                 <h3>{offer.title}</h3>
                 <p>{offer.body}</p>
+                <p className="offer-more">
+                  <Link href={offer.href}>{offer.linkLabel}</Link>
+                </p>
               </article>
             ))}
           </div>
@@ -167,6 +171,9 @@ export default function HomePage() {
             <p className="offer-number">{BACKUP_OFFER.number}</p>
             <h2>{BACKUP_OFFER.title}</h2>
             <p>{BACKUP_OFFER.body}</p>
+            <p className="offer-more">
+              <Link href={BACKUP_OFFER.href}>{BACKUP_OFFER.linkLabel}</Link>
+            </p>
           </div>
         </section>
 
@@ -175,6 +182,12 @@ export default function HomePage() {
             <p className="offer-number">{PROJECTS_OFFER.number}</p>
             <h2>{PROJECTS_OFFER.title}</h2>
             <p className="lede">{PROJECTS_OFFER.body}</p>
+            <p className="offer-more">
+              <Link href={PROJECTS_OFFER.href}>{PROJECTS_OFFER.linkLabel}</Link>
+            </p>
+            <p className="offer-more">
+              <Link href={SERVICES_HUB_LINK.href}>{SERVICES_HUB_LINK.label}</Link>
+            </p>
             <p>{CHURCH_LINE}</p>
           </div>
         </section>

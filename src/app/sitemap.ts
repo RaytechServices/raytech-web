@@ -3,6 +3,13 @@ import { SITE_URL } from "@/lib/site";
 
 const paths = [
   "/",
+  "/services",
+  "/services/monthly-plan",
+  "/services/projects",
+  "/services/backup-and-cameras",
+  "/private-ai",
+  "/services/security-and-insurance",
+  "/about",
   "/contact",
   "/quiz",
   "/church",

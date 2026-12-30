@@ -37,11 +37,15 @@ export const ADDITIONAL_OFFERS = [
     number: "02",
     title: "Private AI",
     body: "Use AI with your business information without putting it into a public AI tool. We'll set it up and show your team how to use it. Your team can ask questions of your own documents, and you know where that information goes.",
+    href: "/private-ai",
+    linkLabel: "See Private AI",
   },
   {
     number: "03",
     title: "AI help for everyday work",
     body: "Show us what your team does over and over. We'll help you find a few jobs where AI can help and show your people how to use it. Your team still checks the work and makes the decisions. The goal is work that gets done better and brings in more for the hours your people put in, not just minutes saved.",
+    href: "/private-ai#everyday",
+    linkLabel: "See AI help for everyday work",
   },
 ] as const;
 
@@ -49,12 +53,21 @@ export const BACKUP_OFFER = {
   number: "04",
   title: "Backup and cameras",
   body: "We keep copies of your important files and test that they can be restored. We install cameras and check that they're recording.",
+  href: "/services/backup-and-cameras",
+  linkLabel: "See backup and cameras",
 } as const;
 
 export const PROJECTS_OFFER = {
   number: "05",
   title: "Projects with a finish line",
   body: "Networks, Wi-Fi, cameras, cabling, closet cleanup, and one-time AI setup. We agree on the work before we start, do the job, and write down the next steps.",
+  href: "/services/projects",
+  linkLabel: "See projects",
+} as const;
+
+export const SERVICES_HUB_LINK = {
+  href: "/services",
+  label: "See everything we do",
 } as const;
 
 export const CHURCH_LINE =
