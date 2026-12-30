@@ -23,6 +23,16 @@ const EMPTY: FormState = {
   company_website: "",
 };
 
+const INTEREST_CHOICES = [
+  "Monthly plan",
+  "A project (network, cabling, cameras, backups)",
+  "Backup and cameras",
+  "Private AI",
+  "AI help for everyday work",
+  "Security and cyber insurance",
+  "Not sure yet",
+] as const;
+
 export function ContactForm() {
   const [values, setValues] = useState<FormState>(EMPTY);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
@@ -121,12 +131,19 @@ export function ContactForm() {
       </div>
       <div className="field">
         <label htmlFor="contact-interest">What you are interested in (optional)</label>
-        <input
+        <select
           id="contact-interest"
           name="interest"
           value={values.interest}
           onChange={(event) => update("interest", event.target.value)}
-        />
+        >
+          <option value="">Choose one, or leave this blank</option>
+          {INTEREST_CHOICES.map((choice) => (
+            <option key={choice} value={choice}>
+              {choice}
+            </option>
+          ))}
+        </select>
       </div>
       <div className="field">
         <label htmlFor="contact-message">Message (optional)</label>
