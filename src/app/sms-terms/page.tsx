@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PhoneText } from "@/components/PhoneText";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { pageMetadata } from "@/lib/metadata";
 import {
   LEGAL_NAME,
-  PHONE,
-  PHONE_HREF,
   SMS_PROGRAM_NAME,
   SUPPORT_EMAIL,
   SUPPORT_EMAIL_HREF,
 } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "SMS Terms | Raytech Services",
   description:
     "Terms for Raytech Services support texts: two-way customer care conversations, opt-in, STOP, HELP, and message rates.",
-};
+  path: "/sms-terms",
+});
 
 export default function SmsTermsPage() {
   return (
@@ -45,9 +46,8 @@ export default function SmsTermsPage() {
 
             <h2>How to join</h2>
             <p>
-              You opt in by texting us first at{" "}
-              <a href={PHONE_HREF}>{PHONE}</a>, or by agreeing verbally to
-              receive customer care texts from us.
+              You opt in by texting us first at <PhoneText />, or by agreeing
+              verbally to receive customer care texts from us.
             </p>
 
             <h2>Message frequency</h2>
@@ -68,8 +68,7 @@ export default function SmsTermsPage() {
 
             <h2>Help</h2>
             <p>
-              Reply HELP for help, call{" "}
-              <a href={PHONE_HREF}>{PHONE}</a>, or email{" "}
+              Reply HELP for help, call <PhoneText />, or email{" "}
               <a href={SUPPORT_EMAIL_HREF}>{SUPPORT_EMAIL}</a>.
             </p>
 

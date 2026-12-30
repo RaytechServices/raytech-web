@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
 import {
   ALL_QUESTIONS,
   CHOICES,
@@ -166,16 +165,7 @@ export default function QuizApp() {
 
   return (
     <div className="quiz-shell">
-      <div className="quiz-topbar">
-        <a className="brand-link" href="/">
-          <Image
-            src="/images/logo.png"
-            alt="RayTech Services"
-            width={140}
-            height={36}
-            priority
-          />
-        </a>
+      <div className="quiz-topbar" role="note">
         <span className="quiz-badge">quiz_version {QUIZ_VERSION}</span>
       </div>
 
@@ -191,24 +181,8 @@ export default function QuizApp() {
         </div>
       )}
 
-      <main className="quiz-card">
-        {step === "welcome" && (
-          <Welcome
-            onStart={() => go("context")}
-            onDemo={(letter) => {
-              applyDemo(letter, {
-                setOrgType,
-                setTeamSize,
-                setLocation,
-                setResponses,
-                setPriorities,
-                setPriorityMode,
-              });
-              setPostedOnce(false);
-              go("results");
-            }}
-          />
-        )}
+      <div className="quiz-card">
+        {step === "welcome" && <Welcome onStart={() => go("context")} />}
         {step === "context" && (
           <Context
             orgType={orgType}
@@ -291,24 +265,18 @@ export default function QuizApp() {
             }}
           />
         )}
-      </main>
+      </div>
 
-      <footer className="quiz-footer">
+      <p className="quiz-footer">
         Raytech Services · Shelby County, Kentucky and nearby
         <br />
         A practical check—not a diagnosis or price quote.
-      </footer>
+      </p>
     </div>
   );
 }
 
-function Welcome({
-  onStart,
-  onDemo,
-}: {
-  onStart: () => void;
-  onDemo: (letter: string) => void;
-}) {
+function Welcome({ onStart }: { onStart: () => void }) {
   return (
     <div className="quiz-stack">
       <h1>Where does work get stuck?</h1>
@@ -345,24 +313,6 @@ function Welcome({
           Find what could work better
         </button>
       </div>
-      <details className="quiz-debug">
-        <summary>Prototype helpers · fictional examples (A–E)</summary>
-        <p className="quiz-helper">
-          Loads section 13 scenarios so you can verify card selection.
-        </p>
-        <div className="quiz-pills">
-          {["A", "B", "C", "D", "E"].map((letter) => (
-            <button
-              key={letter}
-              type="button"
-              className="quiz-pill"
-              onClick={() => onDemo(letter)}
-            >
-              {letter}
-            </button>
-          ))}
-        </div>
-      </details>
     </div>
   );
 }
@@ -1120,72 +1070,4 @@ function ContactBlock(props: {
       </div>
     </div>
   );
-}
-
-function applyDemo(
-  letter: string,
-  setters: {
-    setOrgType: (v: OrgType) => void;
-    setTeamSize: (v: string) => void;
-    setLocation: (v: string) => void;
-    setResponses: (v: Record<string, AnswerValue>) => void;
-    setPriorities: (v: string[]) => void;
-    setPriorityMode: (v: string | null) => void;
-  }
-) {
-  const base: Record<string, AnswerValue> = Object.fromEntries(
-    ALL_QUESTIONS.map((q) => [q.id, "working_well" as AnswerValue])
-  );
-  if (letter === "A") {
-    setters.setOrgType("business");
-    setters.setTeamSize("11–25");
-    setters.setLocation("shelby");
-    base.P01 = "needs_attention";
-    base.P02 = "needs_attention";
-    base.R04 = "could_improve";
-    base.D03 = "unsure";
-    base.R03 = "not_applicable";
-    setters.setPriorities(["P02", "P01"]);
-    setters.setPriorityMode("selected");
-  } else if (letter === "B") {
-    setters.setOrgType("church");
-    setters.setTeamSize("5–10");
-    setters.setLocation("shelby");
-    base.R03 = "needs_attention";
-    base.D01 = "needs_attention";
-    base.W01 = "could_improve";
-    base.D05 = "could_improve";
-    base.R04 = "not_applicable";
-    setters.setPriorities(["R03", "D01"]);
-    setters.setPriorityMode("selected");
-  } else if (letter === "C") {
-    setters.setOrgType("nonprofit");
-    setters.setTeamSize("11–25");
-    setters.setLocation("nearby");
-    base.W02 = "needs_attention";
-    base.W03 = "needs_attention";
-    base.R02 = "needs_attention";
-    base.R04 = "could_improve";
-    setters.setPriorities(["W02", "R02"]);
-    setters.setPriorityMode("selected");
-  } else if (letter === "D") {
-    setters.setOrgType("other");
-    setters.setTeamSize("Not sure");
-    setters.setLocation("elsewhere");
-    ALL_QUESTIONS.forEach((q) => {
-      base[q.id] = "unsure";
-    });
-    base.P03 = "not_applicable";
-    base.R04 = "not_applicable";
-    setters.setPriorities([]);
-    setters.setPriorityMode("none_now");
-  } else if (letter === "E") {
-    setters.setOrgType("business");
-    setters.setTeamSize("5–10");
-    setters.setLocation("shelby");
-    setters.setPriorities([]);
-    setters.setPriorityMode("none_now");
-  }
-  setters.setResponses(base);
-  toast(`Loaded example ${letter}`);
 }

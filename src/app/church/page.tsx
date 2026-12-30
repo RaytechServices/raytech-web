@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "The 12-Week Tech Journal — $7 Pilot | Raytech Services",
   description:
     "One written place for church tech — what you have, where it is, who takes care of it, who to call. $7 digital pilot.",
+  alternates: { canonical: "https://www.raytech.co/church" },
 };
 
 /** Placeholder until Calendly / HubSpot / Bookings URL is live */

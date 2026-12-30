@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PhoneText } from "@/components/PhoneText";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { pageMetadata } from "@/lib/metadata";
 import {
   LEGAL_ADDRESS,
   LEGAL_NAME,
-  PHONE,
-  PHONE_HREF,
   POLICY_EFFECTIVE_DATE,
   SUPPORT_EMAIL,
   SUPPORT_EMAIL_HREF,
 } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy | Raytech Services",
   description:
     "How Raytech Services, LLC collects, uses, and protects contact information, including mobile numbers and SMS opt-in data.",
-};
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (
@@ -87,8 +88,7 @@ export default function PrivacyPolicyPage() {
 
             <h2>Contact</h2>
             <p>
-              {LEGAL_NAME}, {LEGAL_ADDRESS}. Phone{" "}
-              <a href={PHONE_HREF}>{PHONE}</a>. Email{" "}
+              {LEGAL_NAME}, {LEGAL_ADDRESS}. Phone <PhoneText />. Email{" "}
               <a href={SUPPORT_EMAIL_HREF}>{SUPPORT_EMAIL}</a>.
             </p>
           </div>

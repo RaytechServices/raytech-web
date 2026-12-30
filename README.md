@@ -1,33 +1,22 @@
 # raytech-web
 
-Public sales site for **RayTech Services, LLC** (Adam Raymer-Brown).
+Public sales site for **Raytech Services, LLC**.
 
 **Own repository.** Source of truth on GitHub → deploy on **Vercel**.
 
-## Prompts for Manus / other AIs
+## Current brief
 
-**Start here:** [`docs/PROMPTS/MANUS-HANDOFF.md`](docs/PROMPTS/MANUS-HANDOFF.md)
+**Start here:** [`docs/PROMPTS/GROK-BUILD-BRIEF-PHASE1.md`](docs/PROMPTS/GROK-BUILD-BRIEF-PHASE1.md)
 
 | Path | Purpose |
 |------|---------|
-| `docs/PROMPTS/` | Canonical brief + flow (give this folder to Manus Desktop) |
-| `docs/PROMPTS/MANUS-HANDOFF.md` | Paste/attach-ready handoff |
-| `docs/PROMPTS/SITE-FLOW.md` | Locked page order + CTA |
-| `docs/PROMPTS/INDEX.md` | Map of all related folders on this PC |
-
-## Locked product decisions
-
-| Item | Value |
-|------|--------|
-| Flow | Team photo first → story → offers → how we work → **Let’s talk** |
-| CTA | **Let’s talk** → `mailto:adam@raytech.co` (swap for form/calendar later) |
-| Feel | Paper-and-ink editorial; real humans; no SaaS purple |
-| Not this repo | Close crew app (separate later) |
+| `docs/PROMPTS/` | Approved Phase 1 brief and pointers |
+| `src/lib/site.ts` | Shared contact details, CTA label, and Field Notes URL |
+| `src/app/` | Live Next.js site |
 
 ## Local development
 
 ```bash
-cd "C:\Users\AdamRaymer-brown\Grok Projects\raytech-web"
 npm install
 npm run dev
 ```
@@ -35,70 +24,33 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
-npm run build   # production build (also what Vercel runs)
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-## Create the GitHub repo (one-time)
+## Contact form email
 
-GitHub CLI was not installed on this machine. Either:
+The `/contact` form posts to `/api/contact`. The recipient is fixed on the server as `services+websitecontact@raytech.co`.
 
-### Option A — GitHub website
+Set these in Vercel environment variables (never commit secrets):
 
-1. Create a **new empty** repository named `raytech-web` (no README if you already have one locally).
-2. Then:
+- `RESEND_API_KEY` — Resend API key
+- `CONTACT_FROM_EMAIL` — from-address on a domain verified in Resend, for example `Raytech website <website@raytech.co>`
 
-```bash
-cd "C:\Users\AdamRaymer-brown\Grok Projects\raytech-web"
-git remote add origin https://github.com/YOUR_USER/raytech-web.git
-git push -u origin main
-```
+Until those are set, the form returns a clear error and asks the visitor to email `adam@raytech.co`.
 
-### Option B — Install GitHub CLI
+## Contact
 
-```bash
-winget install GitHub.cli
-gh auth login
-cd "C:\Users\AdamRaymer-brown\Grok Projects\raytech-web"
-gh repo create raytech-web --private --source=. --remote=origin --push
-```
+Shared values live in `src/lib/site.ts`.
 
-Use `--public` if you prefer a public repo.
+- Phone: `{{PHONE}}` until routing is confirmed
+- Email: `adam@raytech.co`
+- Mailing address: `401 4th St #1544, Shelbyville, KY 40065`
+- Field Notes: `https://trbfieldnotes01.apps.grok.bot`
 
 ## Deploy on Vercel
 
-1. Go to [vercel.com](https://vercel.com) → **Add New Project**.
-2. Import **`raytech-web`** from GitHub.
-3. Framework: **Next.js** (auto-detected). Root directory: `.`
-4. Deploy. Every push to `main` updates production; PRs get preview URLs.
+Import **`raytech-web`** from GitHub. Framework: **Next.js**. Every push to `main` updates production; pull requests get preview URLs.
 
-### CLI (after `npm i -g vercel` and login)
-
-```bash
-cd "C:\Users\AdamRaymer-brown\Grok Projects\raytech-web"
-npx vercel login
-npx vercel        # preview
-npx vercel --prod # production
-```
-
-Prefer linking the GitHub repo in the Vercel dashboard so deploys stay automatic.
-
-## Domain (later)
-
-- **ASSUMPTION:** production hostname `raytech.co`
-- Redirect `raytechservices.net` → primary domain when DNS is ready
-- In Vercel: Project → Settings → Domains
-
-## Assets
-
-Copied from `raytech-website-assets/approved/`:
-
-- `public/images/team.jpg` — hero
-- `public/images/adam-rooftop.jpg` — story
-- `public/images/adam-casual.jpg` — alternate (ready if needed)
-- `public/images/logo.png`
-
-## Contact (facts)
-
-- Phone: 502-520-7400 (call or text)  
-- Email: adam@raytech.co  
-- Address: 401 4th Street, Shelbyville, KY 40065  
+Do not merge Phase 1 until Adam reviews the preview.

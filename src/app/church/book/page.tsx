@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Book a short call | Raytech Services",
   description: "Schedule a short church-tech consult with Adam Raymer-Brown.",
+  alternates: { canonical: "https://www.raytech.co/church/book" },
 };
 
 /** Swap this for the real Calendly / HubSpot / Bookings URL when live */

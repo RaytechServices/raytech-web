@@ -1,16 +1,57 @@
 import type { Metadata } from "next";
+import { Fraunces, IBM_Plex_Mono, Source_Sans_3 } from "next/font/google";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: "variable",
+  axes: ["opsz"],
+  display: "swap",
+  variable: "--font-display-loaded",
+});
+
+const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-body-loaded",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  display: "swap",
+  variable: "--font-mono-loaded",
+});
+
+const isPreview = process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production";
+
 export const metadata: Metadata = {
-  title: "RayTech Services | Local tech people. Real follow-through.",
-  description:
-    "RayTech Services LLC — Shelbyville, Kentucky. Networks, cameras, care, and calm follow-through for small businesses and organizations across the Louisville–Lexington corridor.",
-  openGraph: {
-    title: "RayTech Services",
-    description:
-      "Real humans serving real people. Local technology services since about 2009.",
-    type: "website",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Raytech Services | Shelbyville, KY",
+    template: "%s",
   },
+  description:
+    "Raytech Services is a local team that looks after your technology every month and helps your people use AI, so you have more time for your customers.",
+  alternates: { canonical: SITE_URL },
+  openGraph: {
+    title: SITE_NAME,
+    description:
+      "Technology problems pull you away from running your business.",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_NAME,
+    description:
+      "Technology problems pull you away from running your business.",
+  },
+  robots: isPreview ? { index: false, follow: false } : { index: true, follow: true },
 };
 
 export default function RootLayout({
@@ -19,19 +60,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${sourceSans.variable} ${ibmPlexMono.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

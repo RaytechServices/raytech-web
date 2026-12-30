@@ -1,13 +1,58 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { ContactBlock } from "@/components/ContactBlock";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import {
-  ADDRESS,
+  ADDITIONAL_OFFERS,
+  BACKUP_OFFER,
+  CLOSING_TITLE,
+  FEATURED_OFFER,
+  PEOPLE_PLACEHOLDERS,
+  PROJECTS_OFFER,
+  START_STEPS,
+  WHO_BODY,
+  WHO_TITLE,
+} from "@/lib/home-content";
+import { pageMetadata } from "@/lib/metadata";
+import {
+  CTA_HREF,
+  CTA_LABEL,
   EMAIL,
-  EMAIL_HREF,
-  PHONE,
+  LEGAL_NAME,
   PHONE_HREF,
+  SITE_URL,
 } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Raytech Services | Shelbyville, KY",
+  description:
+    "Raytech Services is a local team that looks after your technology every month and helps your people use AI, so you have more time for your customers.",
+  path: "/",
+});
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: LEGAL_NAME,
+  url: SITE_URL,
+  email: EMAIL,
+  areaServed: [
+    "Shelbyville",
+    "Shelby County",
+    "Louisville–Lexington corridor",
+  ],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "401 4th St #1544",
+    addressLocality: "Shelbyville",
+    addressRegion: "KY",
+    postalCode: "40065",
+    addressCountry: "US",
+  },
+  ...(PHONE_HREF ? { telephone: PHONE_HREF.replace("tel:", "") } : {}),
+};
 
 export default function HomePage() {
   return (
@@ -15,199 +60,174 @@ export default function HomePage() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-
       <SiteHeader />
-
       <main id="main">
-        {/* 1. Humans first */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessSchema),
+          }}
+        />
+
         <section className="hero" id="top" aria-label="Welcome">
-          <div className="hero-media">
-            <Image
-              src="/images/team.jpg"
-              alt="The RayTech Services team outdoors in matching shirts"
-              fill
-              priority
-              sizes="100vw"
-              style={{ objectFit: "cover", objectPosition: "center 28%" }}
-            />
-          </div>
-          <div className="hero-scrim" aria-hidden="true" />
-          <div className="hero-content">
-            <p className="eyebrow" style={{ color: "rgba(255,220,200,0.95)" }}>
-              RayTech Services · Since about 2009
-            </p>
-            <h1>Real humans. Real follow-through.</h1>
-            <p>
-              Local technology people serving small businesses and organizations
-              across Shelby County and the Louisville–Lexington corridor — not a
-              faceless helpdesk.
-            </p>
-            <div className="hero-actions">
-              <a className="btn btn-on-dark" href="#talk">
-                Let’s talk
-              </a>
-              <a className="btn btn-ghost" href="#offers" style={{ color: "#fff", borderColor: "rgba(255,255,255,0.35)" }}>
-                What we do
-              </a>
+          <div className="wrap hero-grid">
+            <div className="hero-copy">
+              <p className="eyebrow">Raytech Services · Shelbyville, KY</p>
+              <h1>Technology problems pull you away from running your business.</h1>
+              <p className="hero-subhead">
+                Raytech Services is a local team that looks after your technology
+                every month and helps your people use AI, so you have more time
+                for your customers.
+              </p>
+              <div className="hero-actions">
+                <Link className="btn btn-primary" href={CTA_HREF}>
+                  {CTA_LABEL}
+                </Link>
+              </div>
             </div>
-            <p className="hero-sub">
-              Shelbyville · Louisville–Lexington corridor · Call or text{" "}
-              <span className="nowrap">{PHONE}</span>
-            </p>
-          </div>
-        </section>
-
-        {/* 2. Story */}
-        <section className="section" id="story">
-          <div className="wrap story-grid">
-            <div className="story-photo">
+            <figure className="hero-photo">
               <Image
-                src="/images/adam-rooftop.jpg"
-                alt="Adam Raymer-Brown, owner of RayTech Services"
-                width={800}
-                height={1000}
-                sizes="(max-width: 800px) 100vw, 40vw"
+                src="/images/team.jpg"
+                alt="The Raytech Services team standing outdoors"
+                width={1600}
+                height={1068}
+                priority
+                sizes="(max-width: 959px) 100vw, 50vw"
               />
-            </div>
-            <div className="story-copy">
-              <p className="eyebrow">Who we are</p>
-              <h2>A local shop, not a ticket mill.</h2>
-              <p className="lede">
-                I’m Adam Raymer-Brown. I run RayTech Services LLC out of
-                Shelbyville, Kentucky — and I care that tech gives you freedom,
-                not frustration.
-              </p>
-              <p>
-                We’ve been at this since about 2009: networks you can stand in
-                front of, cameras that actually record, clean standards instead
-                of reinventing every closet, and a human who follows up when
-                something’s open.
-              </p>
-              <p>
-                If you’re a church secretary, a lawyer, or anyone running a
-                small office that needs calm, reliable systems — we speak plain
-                English and show up.
-              </p>
-            </div>
+              <figcaption className="photo-caption">
+                The Raytech Services team
+              </figcaption>
+            </figure>
           </div>
         </section>
 
-        {/* 3. Offers — no invented prices */}
-        <section className="section" id="offers" style={{ background: "var(--paper-deep)" }}>
+        <section className="section" id="who">
           <div className="wrap">
-            <p className="eyebrow">What we do</p>
-            <h2>Clear work. Clear care.</h2>
-            <p className="lede">
-              After you know who we are — here’s how we help. Package names and
-              pricing are a conversation, not a mystery menu.
-            </p>
-            <div className="offer-grid">
-              <article className="offer-card">
-                <h3>Infrastructure done right</h3>
-                <p>
-                  Networks, Wi‑Fi, security cameras, and closet cleanup — a
-                  standard stack, not a new invention every job.
-                </p>
+            <h2>{WHO_TITLE}</h2>
+            <p className="lede">{WHO_BODY}</p>
+          </div>
+        </section>
+
+        <section className="section" id="offers">
+          <div className="wrap">
+            <article className="featured-panel">
+              <p className="offer-number">{FEATURED_OFFER.number}</p>
+              <h3>{FEATURED_OFFER.title}</h3>
+              <p>{FEATURED_OFFER.body}</p>
+              <div className="hero-actions" style={{ marginTop: 24 }}>
+                <Link className="btn btn-primary" href={CTA_HREF}>
+                  {CTA_LABEL}
+                </Link>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="wrap offer-rule-list">
+            {ADDITIONAL_OFFERS.map((offer) => (
+              <article className="offer-plain" key={offer.number}>
+                <p className="offer-number">{offer.number}</p>
+                <h3>{offer.title}</h3>
+                <p>{offer.body}</p>
               </article>
-              <article className="offer-card">
-                <h3>Ongoing care</h3>
-                <p>
-                  We maintain what we install. Health checks, backups that get
-                  tested, and priority when something breaks.
-                </p>
-              </article>
-              <article className="offer-card">
-                <h3>Projects with a finish line</h3>
-                <p>
-                  Scoped work with clear outcomes — so you’re not living in open
-                  hourly surprises.
-                </p>
-              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section paper-deep">
+          <div className="wrap split-block">
+            <div className="backup-copy">
+              <p className="offer-number">{BACKUP_OFFER.number}</p>
+              <h2>{BACKUP_OFFER.title}</h2>
+              <p>{BACKUP_OFFER.body}</p>
+            </div>
+            <div
+              className="photo-placeholder"
+              role="img"
+              aria-label={BACKUP_OFFER.placeholder}
+            >
+              <p className="placeholder-caption">{BACKUP_OFFER.placeholder}</p>
             </div>
           </div>
         </section>
 
-        {/* 4. How it feels */}
+        <section className="section projects-band deep-band">
+          <div className="wrap split-block">
+            <div>
+              <p className="offer-number">{PROJECTS_OFFER.number}</p>
+              <h2>{PROJECTS_OFFER.title}</h2>
+              <p className="lede">{PROJECTS_OFFER.body}</p>
+            </div>
+            <div
+              className="photo-placeholder"
+              role="img"
+              aria-label={PROJECTS_OFFER.placeholder}
+            >
+              <p className="placeholder-caption">{PROJECTS_OFFER.placeholder}</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="about">
+          <span id="story" />
+          <div className="wrap">
+            <h2>Real people</h2>
+            <div className="people-strip">
+              <figure className="photo-figure">
+                <Image
+                  src="/images/adam-rooftop.jpg"
+                  alt="Adam Raymer-Brown, owner of Raytech Services"
+                  width={622}
+                  height={709}
+                  sizes="(max-width: 959px) 100vw, 40vw"
+                />
+                <figcaption className="photo-caption">
+                  Adam Raymer-Brown, owner of Raytech Services
+                </figcaption>
+              </figure>
+              {PEOPLE_PLACEHOLDERS.map((caption) => (
+                <div
+                  className="photo-placeholder"
+                  role="img"
+                  aria-label={caption}
+                  key={caption}
+                >
+                  <p className="placeholder-caption">{caption}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="section" id="how">
           <div className="wrap">
-            <p className="eyebrow">How we work</p>
-            <h2>Simple rules. Nothing slips.</h2>
-            <p className="lede">
-              The way the shop runs is the product — not jargon.
-            </p>
-            <ul className="how-list">
-              <li>
-                <strong>Infrastructure first</strong>
-                <span>A rack you can stand in front of. Real gear, real labels.</span>
-              </li>
-              <li>
-                <strong>Standard stack</strong>
-                <span>Same checklists, same quality bar — less chaos next visit.</span>
-              </li>
-              <li>
-                <strong>Human close</strong>
-                <span>We don’t leave without next steps written down.</span>
-              </li>
-              <li>
-                <strong>Follow-through</strong>
-                <span>Open items get an owner. Quotes don’t rot in silence.</span>
-              </li>
-            </ul>
+            <h2>How getting started works</h2>
+            <ol className="steps-list">
+              {START_STEPS.map((step, index) => (
+                <li key={step}>
+                  <span className="offer-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p>{step}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        {/* 5. Light proof */}
-        <section className="section-tight facts" aria-label="Facts">
+        <section className="section cta-band deep-band" id="talk">
           <div className="wrap">
-            <dl className="facts-grid">
-              <div>
-                <dt>Since ~2009</dt>
-                <dd>Serving central Kentucky</dd>
-              </div>
-              <div>
-                <dt>Shelbyville, KY</dt>
-                <dd>{ADDRESS}</dd>
-              </div>
-              <div>
-                <dt>Local + remote</dt>
-                <dd>Shelby · Louisville–Lexington corridor</dd>
-              </div>
-            </dl>
-          </div>
-        </section>
-
-        {/* 6. Ask */}
-        <section className="section cta-band" id="talk">
-          <div className="wrap">
-            <p className="eyebrow" style={{ color: "rgba(255,200,170,0.95)" }}>
-              Next step
-            </p>
-            <h2>Let’s talk.</h2>
-            <p className="lede">
-              Tell us what’s noisy — tech, cameras, the closet, the stress. We’ll
-              answer like neighbors who know racks.
-            </p>
-            <div className="hero-actions" style={{ justifyContent: "center" }}>
-              <a className="btn btn-on-dark" href={EMAIL_HREF}>
-                Let’s talk
-              </a>
-              <a
-                className="btn btn-ghost"
-                href={PHONE_HREF}
-                style={{ color: "#fff", borderColor: "rgba(255,255,255,0.35)" }}
-              >
-                Call or text {PHONE}
-              </a>
+            <h2>{CLOSING_TITLE}</h2>
+            <div className="hero-actions" style={{ margin: "24px 0" }}>
+              <Link className="btn btn-on-dark" href={CTA_HREF}>
+                {CTA_LABEL}
+              </Link>
             </div>
-            <p className="contact-line">
-              <a href={EMAIL_HREF}>{EMAIL}</a>
-              {" · "}
-              {ADDRESS}
-            </p>
+            <ContactBlock tone="deep" />
           </div>
         </section>
       </main>
-
       <SiteFooter />
     </>
   );
