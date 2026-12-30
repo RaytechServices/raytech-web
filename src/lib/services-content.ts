@@ -46,3 +46,18 @@ export const SERVICES_HUB_GROUPS = [
     linkLabel: "See security and insurance",
   },
 ] as const;
+
+export const MONTHLY_PLAN = {
+  title: "Someone to look after your technology",
+  problem:
+    "Your people lose time when the Wi-Fi drops or a file won't open. A backup can stop without anyone noticing. And sooner or later, it all lands back on you. You didn't start your business to be the office IT person.",
+  does: "On the monthly plan, we look after your technology. We run health checks, test your backups, and give you priority when something breaks. When something is left open, we give it an owner and follow up.",
+  steps: [
+    "Tell us what's slowing you down.",
+    "We look at how you work and what's there.",
+    "We look after it every month.",
+  ],
+  result:
+    "You know who is looking after your technology. When you call, you talk to local people who already know your setup. You spend your week running the business.",
+  fieldNotes: "Not ready to talk?",
+} as const;
