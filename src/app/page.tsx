@@ -22,6 +22,8 @@ import {
   PLAN_TITLE,
   PROJECTS_OFFER,
   STAKES_BODY,
+  STAKES_LINKS,
+  STAKES_LINKS_INTRO,
   STAKES_TITLE,
   START_STEPS,
   WHO_LINE,
@@ -117,6 +119,14 @@ export default function HomePage() {
           <div className="wrap">
             <h2>{STAKES_TITLE}</h2>
             <p className="lede">{STAKES_BODY}</p>
+            <p className="measure">{STAKES_LINKS_INTRO}</p>
+            <ul className="stakes-links">
+              {STAKES_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
             <p className="measure">{WHO_LINE}</p>
           </div>
         </section>

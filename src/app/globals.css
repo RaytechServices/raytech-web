@@ -213,6 +213,20 @@ a:hover {
   max-width: 68ch;
 }
 
+.stakes-links {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.stakes-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
 .paper-deep {
   background: var(--paper-deep);
 }

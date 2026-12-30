@@ -3,6 +3,23 @@
 export const STAKES_TITLE = "Small problems don't stay small for long.";
 export const STAKES_BODY =
   "Your people lose time when the Wi-Fi drops or a file won't open. A backup can stop without anyone noticing. Your team keeps doing the same repeated work, or tries new AI tools without knowing where your information goes. And sooner or later, it all lands back on you.";
+export const STAKES_LINKS_INTRO =
+  "If any of these sound familiar, here's what we do about each one.";
+export const STAKES_LINKS = [
+  { href: "/services/monthly-plan", label: "Things keep breaking" },
+  {
+    href: "/services/projects",
+    label: "We need something built or fixed for good",
+  },
+  {
+    href: "/services/backup-and-cameras",
+    label: "We're not sure our files or cameras are safe",
+  },
+  {
+    href: "/private-ai",
+    label: "We want to use AI without giving away our information",
+  },
+] as const;
 export const WHO_LINE =
   "For small businesses, churches, and nonprofits around Shelby County and between Louisville and Lexington.";
 
