@@ -137,3 +137,22 @@ export const BACKUP_AND_CAMERAS = {
   result:
     "Your important files are backed up, someone has tested that they can be restored, you can check your cameras when you need to, and a short outage doesn't stop your day.",
 } as const;
+
+export const PRIVATE_AI = {
+  title: "Using AI while your information stays yours",
+  problem:
+    "You want your team to use AI with your own documents, but client details and internal notes may be too sensitive for a public AI tool. You feel caught between missing out and taking a risk with information people trusted you with. In some companies, AI use is scattered: personal and work subscriptions mixed together, and no shared rules.",
+  privateAi:
+    "we set up AI that works with your business information without putting it into a public AI tool, and we show your team how to use it.",
+  everyday:
+    "show us what your team does over and over. We'll help you find a few jobs where AI can help and show your people how to use it. Your team still checks the work and makes the decisions.",
+  limits:
+    "We describe Private AI by how it is set up. We don't promise that no information ever leaves your building, and we don't give legal or compliance advice.",
+  steps: [
+    "Tell us what information you want to protect and which jobs your team has in mind.",
+    "We plan a private setup with you.",
+    "We set it up and show your team how to use it. We can keep looking after it month to month.",
+  ],
+  result:
+    "Your team uses AI on work that involves your own documents. You know where that information goes, your people decide how it's used, and everyday jobs take less effort.",
+} as const;
