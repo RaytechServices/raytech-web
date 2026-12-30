@@ -7,19 +7,31 @@ import { SiteHeader } from "@/components/SiteHeader";
 import {
   ADDITIONAL_OFFERS,
   BACKUP_OFFER,
+  CHURCH_LINE,
+  CLOSING_BODY,
+  CLOSING_FIELD_NOTES,
   CLOSING_TITLE,
+  EXPLAIN_BODY,
+  EXPLAIN_TITLE,
   FEATURED_OFFER,
-  PEOPLE_PLACEHOLDERS,
+  GUIDE_AUTHORITY,
+  GUIDE_CLOSE,
+  GUIDE_EMPATHY,
+  GUIDE_TITLE,
+  PLAN_PROMISES,
+  PLAN_TITLE,
   PROJECTS_OFFER,
+  STAKES_BODY,
+  STAKES_TITLE,
   START_STEPS,
-  WHO_BODY,
-  WHO_TITLE,
+  WHO_LINE,
 } from "@/lib/home-content";
 import { pageMetadata } from "@/lib/metadata";
 import {
   CTA_HREF,
   CTA_LABEL,
   EMAIL,
+  FIELD_NOTES_URL,
   LEGAL_NAME,
   PHONE_HREF,
   SITE_URL,
@@ -103,8 +115,9 @@ export default function HomePage() {
 
         <section className="section" id="who">
           <div className="wrap">
-            <h2>{WHO_TITLE}</h2>
-            <p className="lede">{WHO_BODY}</p>
+            <h2>{STAKES_TITLE}</h2>
+            <p className="lede">{STAKES_BODY}</p>
+            <p className="measure">{WHO_LINE}</p>
           </div>
         </section>
 
@@ -112,6 +125,7 @@ export default function HomePage() {
           <div className="wrap">
             <article className="featured-panel">
               <p className="offer-number">{FEATURED_OFFER.number}</p>
+              <p className="eyebrow">{FEATURED_OFFER.eyebrow}</p>
               <h3>{FEATURED_OFFER.title}</h3>
               <p>{FEATURED_OFFER.body}</p>
               <div className="hero-actions" style={{ marginTop: 24 }}>
@@ -136,95 +150,89 @@ export default function HomePage() {
         </section>
 
         <section className="section paper-deep">
-          <div className="wrap split-block">
-            <div className="backup-copy">
-              <p className="offer-number">{BACKUP_OFFER.number}</p>
-              <h2>{BACKUP_OFFER.title}</h2>
-              <p>{BACKUP_OFFER.body}</p>
-            </div>
-            <div
-              className="photo-placeholder"
-              role="img"
-              aria-label={BACKUP_OFFER.placeholder}
-            >
-              <p className="placeholder-caption">{BACKUP_OFFER.placeholder}</p>
-            </div>
+          <div className="wrap backup-copy">
+            <p className="offer-number">{BACKUP_OFFER.number}</p>
+            <h2>{BACKUP_OFFER.title}</h2>
+            <p>{BACKUP_OFFER.body}</p>
           </div>
         </section>
 
         <section className="section projects-band deep-band">
-          <div className="wrap split-block">
-            <div>
-              <p className="offer-number">{PROJECTS_OFFER.number}</p>
-              <h2>{PROJECTS_OFFER.title}</h2>
-              <p className="lede">{PROJECTS_OFFER.body}</p>
-            </div>
-            <div
-              className="photo-placeholder"
-              role="img"
-              aria-label={PROJECTS_OFFER.placeholder}
-            >
-              <p className="placeholder-caption">{PROJECTS_OFFER.placeholder}</p>
-            </div>
+          <div className="wrap">
+            <p className="offer-number">{PROJECTS_OFFER.number}</p>
+            <h2>{PROJECTS_OFFER.title}</h2>
+            <p className="lede">{PROJECTS_OFFER.body}</p>
+            <p>{CHURCH_LINE}</p>
           </div>
         </section>
 
         <section className="section" id="about">
           <span id="story" />
-          <div className="wrap">
-            <h2>Real people</h2>
-            <div className="people-strip">
-              <figure className="photo-figure">
-                <Image
-                  src="/images/adam-rooftop.jpg"
-                  alt="Adam Raymer-Brown, owner of Raytech Services"
-                  width={622}
-                  height={709}
-                  sizes="(max-width: 959px) 100vw, 40vw"
-                />
-                <figcaption className="photo-caption">
-                  Adam Raymer-Brown, owner of Raytech Services
-                </figcaption>
-              </figure>
-              {PEOPLE_PLACEHOLDERS.map((caption) => (
-                <div
-                  className="photo-placeholder"
-                  role="img"
-                  aria-label={caption}
-                  key={caption}
-                >
-                  <p className="placeholder-caption">{caption}</p>
-                </div>
-              ))}
+          <div className="wrap story-grid">
+            <figure className="photo-figure">
+              <Image
+                src="/images/adam-rooftop.jpg"
+                alt="Adam Raymer-Brown, owner of Raytech Services"
+                width={622}
+                height={709}
+                sizes="(max-width: 959px) 100vw, 40vw"
+              />
+              <figcaption className="photo-caption">
+                Adam Raymer-Brown, owner of Raytech Services
+              </figcaption>
+            </figure>
+            <div>
+              <h2>{GUIDE_TITLE}</h2>
+              <p className="lede">{GUIDE_EMPATHY}</p>
+              <p className="measure">{GUIDE_AUTHORITY}</p>
+              <p className="measure">{GUIDE_CLOSE}</p>
             </div>
           </div>
         </section>
 
         <section className="section" id="how">
           <div className="wrap">
-            <h2>How getting started works</h2>
+            <h2>{PLAN_TITLE}</h2>
             <ol className="steps-list">
               {START_STEPS.map((step, index) => (
-                <li key={step}>
+                <li key={step.title}>
                   <span className="offer-number">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <p>{step}</p>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.body}</p>
+                  </div>
                 </li>
               ))}
             </ol>
+            <p className="measure" style={{ marginTop: 24 }}>
+              {PLAN_PROMISES}
+            </p>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="wrap">
+            <h2>{EXPLAIN_TITLE}</h2>
+            <p className="lede">{EXPLAIN_BODY}</p>
           </div>
         </section>
 
         <section className="section cta-band deep-band" id="talk">
           <div className="wrap">
             <h2>{CLOSING_TITLE}</h2>
+            <p className="lede">{CLOSING_BODY}</p>
             <div className="hero-actions" style={{ margin: "24px 0" }}>
               <Link className="btn btn-on-dark" href={CTA_HREF}>
                 {CTA_LABEL}
               </Link>
             </div>
             <ContactBlock tone="deep" />
+            <p style={{ marginTop: 24 }}>
+              {CLOSING_FIELD_NOTES}{" "}
+              <a href={FIELD_NOTES_URL}>Read Raytech Field Notes</a>.
+            </p>
           </div>
         </section>
       </main>

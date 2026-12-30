@@ -1,16 +1,16 @@
-import { PHONE, PHONE_HREF } from "@/lib/site";
+import { PHONE, PHONE_HREF, hasRealPhone } from "@/lib/site";
 
 export function PhoneText({
   className,
 }: {
   className?: string;
 }) {
-  if (PHONE_HREF) {
-    return (
-      <a className={className} href={PHONE_HREF}>
-        {PHONE}
-      </a>
-    );
+  if (!hasRealPhone || !PHONE_HREF) {
+    return null;
   }
-  return <span className={className}>{PHONE}</span>;
+  return (
+    <a className={className} href={PHONE_HREF}>
+      {PHONE}
+    </a>
+  );
 }

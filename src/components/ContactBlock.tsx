@@ -1,4 +1,4 @@
-import { ADDRESS, EMAIL, EMAIL_HREF } from "@/lib/site";
+import { ADDRESS, EMAIL, EMAIL_HREF, hasRealPhone } from "@/lib/site";
 import { PhoneText } from "@/components/PhoneText";
 
 export function ContactBlock({
@@ -8,10 +8,12 @@ export function ContactBlock({
 }) {
   return (
     <address className={`contact-block contact-block-${tone}`}>
-      <p>
-        <span className="contact-label">Phone</span>
-        <PhoneText />
-      </p>
+      {hasRealPhone ? (
+        <p>
+          <span className="contact-label">Phone</span>
+          <PhoneText />
+        </p>
+      ) : null}
       <p>
         <span className="contact-label">Email</span>
         <a href={EMAIL_HREF}>{EMAIL}</a>

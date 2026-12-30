@@ -9,6 +9,8 @@ export const PHONE_HREF: string | null =
     ? "tel:+1" + digits.slice(-10)
     : null;
 
+export const hasRealPhone = PHONE_HREF !== null;
+
 export const EMAIL = "adam@raytech.co";
 export const ADDRESS = "401 4th St #1544, Shelbyville, KY 40065";
 export const CTA_LABEL = "Get help with your tech";

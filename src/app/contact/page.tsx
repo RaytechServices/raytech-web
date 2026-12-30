@@ -24,7 +24,8 @@ export default function ContactPage() {
           <div className="wrap contact-page">
             <h1 className="page-title">Contact</h1>
             <p className="lede">
-              Share a few details and Raytech Services will follow up.
+              Tell us what&apos;s slowing your team down. We&apos;ll talk it
+              through in plain English.
             </p>
             <div className="contact-layout">
               <ContactForm />
