@@ -88,7 +88,7 @@ export const EXPLAIN_TITLE = "If your technology has grown a little at a time";
 export const EXPLAIN_BODY =
   "Raytech Services helps small businesses, churches, and nonprofits in central Kentucky take care of their technology. Most of what we do starts with looking at how your team actually works. Then we help you decide what to change and what to leave alone. The monthly plan covers ongoing care, including health checks and tested backups. When you need something new, we handle it as a project with a clear finish line. If you want to try AI, we'll start with a job your team already does and make sure a person stays in charge of the result.";
 
-export const CLOSING_TITLE = "Ready to spend less time on technology?";
+export const CLOSING_TITLE = "Ready to get back to your customers?";
 export const CLOSING_BODY =
-  "Tell us what's slowing your team down. We'll talk it through in plain English.";
+  "Picture a normal week where the Wi-Fi stays up, someone has checked that your backups can be restored, and your team knows who to call. Tell us what's slowing your team down. We'll talk it through in plain English.";
 export const CLOSING_FIELD_NOTES = "Not ready to talk?";
